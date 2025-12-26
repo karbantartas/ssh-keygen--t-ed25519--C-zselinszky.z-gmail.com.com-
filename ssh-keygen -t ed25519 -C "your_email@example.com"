@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karbantartási jegyzőkönyv</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+            font-size: 12px;
+        }
+        .document {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            font-size: 18px;
+            margin: 20px 0;
+            text-decoration: underline;
+        }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .info-table td {
+            border: 1px solid #333;
+            padding: 8px;
+        }
+        .info-table .label {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            width: 35%;
+        }
+        .info-table input[type="text"],
+        .info-table input[type="date"] {
+            width: 100%;
+            border: none;
+            padding: 4px;
+            background: transparent;
+            font-size: 12px;
+        }
+        .checkbox-group {
+            display: flex;
+            gap: 15px;
+        }
+        .checkbox-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        input[type="checkbox"] {
+            margin: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            text-align: center;
+        }
+        textarea {
+            width: 100%;
+            border: 1px solid #333;
+            padding: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            resize: vertical;
+        }
+        .numbered-section {
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+        .check-yes {
+            background-color: #d4edda;
+        }
+        .check-no {
+            background-color: #f8d7da;
+        }
+        .expected-value {
+            font-size: 10px;
+            color: #666;
+            font-style: italic;
+        }
+        table input[type="text"] {
+            width: 100%;
+            border: none;
+            padding: 4px;
+            background: transparent;
+            font-size: 12px;
+        }
+        .date-section {
+            margin-top: 30px;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .document {
+                box-shadow: none;
+                padding: 15px;
+            }
+        }
+    </style>
+    <script>
+        function toggleColor(checkbox, cell, isYes) {
+            const row = cell.parentElement;
+            const allCheckboxes = row.querySelectorAll('input[type="checkbox"]');
+            
+            if (checkbox.checked) {
+                allCheckboxes.forEach(cb => {
+                    if (cb !== checkbox) cb.checked = false;
+                });
+                
+                if (isYes) {
+                    cell.classList.add('check-yes');
+                    cell.classList.remove('check-no');
+                } else {
+                    cell.classList.add('check-no');
+                    cell.classList.remove('check-yes');
+                }
+            } else {
+                cell.classList.remove('check-yes', 'check-no');
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="document">
+        <h1>KARBANTARTÁSI JEGYZŐKÖNYV</h1>
+
+        <table class="info-table">
+            <tr>
+                <td class="label">Megrendelő neve:</td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="label">Telepítő / Szerviz cég neve:</td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="label">Karbantartást végző személy:</td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="label">Készülék típusa:</td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="label">Gyári szám:</td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="label">Üzembe helyezés dátuma:</td>
+                <td><input type="date"></td>
+            </tr>
+            <tr>
+                <td class="label">Felhasználási terület:</td>
+                <td>
+                    <div class="checkbox-group">
+                        <label class="checkbox-inline">
+                            <input type="checkbox"> Fűtés
+                        </label>
+                        <label class="checkbox-inline">
+                            <input type="checkbox"> Hűtés
+                        </label>
+                        <label class="checkbox-inline">
+                            <input type="checkbox"> Hmv
+                        </label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="label">Éves karbantartás gyakorisága:</td>
+                <td>
+                    <div class="checkbox-group">
+                        <label class="checkbox-inline">
+                            <input type="checkbox"> 1
+                        </label>
+                        <label class="checkbox-inline">
+                            <input type="checkbox"> 2
+                        </label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="label">Aktuális karbantartás dátuma:</td>
+                <td><input type="date"></td>
+            </tr>
+        </table>
+
+        <div class="numbered-section">2. Karbantartási ciklus</div>
+        <table class="info-table">
+            <tr>
+                <td class="label">Karbantartási ciklus:</td>
+                <td>
+                    <div class="checkbox-group">
+                        <label class="checkbox-inline">
+                            <input type="checkbox"> 1.
+                        </label>
+                        <label class="checkbox-inline">
+                            <input type="checkbox"> 2.
+                        </label>
+                        <label class="checkbox-inline">
+                            <input type="checkbox"> 3.
+                        </label>
+                        <label class="checkbox-inline">
+                            <input type="checkbox"> 4.
+                        </label>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 35%;">Ellenőrzési pont<br><span class="expected-value">(Elvárható értékek)</span></th>
+                    <th style="width: 20%;">Megfelelt<br>Igen / Nem</th>
+                    <th style="width: 45%;">Mért értékek / Megjegyzés</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Mágneses iszap leválasztó tisztítás<br><span class="expected-value">Tiszta, üledékmentes</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>Durva szűrő tisztítás<br><span class="expected-value">Tiszta, áteresztő</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>Vízszivárgás<br><span class="expected-value">Nincs szivárgás</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>Keringető szivattyú működés<br><span class="expected-value">Zajmentes, szabályos működés</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>Előremenő - vissza térő víz ∆T<br><span class="expected-value">Fűtés: 5-7°C, Hűtés: 5°C</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text" placeholder="°C"></td>
+                </tr>
+                <tr>
+                    <td>Hmv vízhőmérséklet<br><span class="expected-value">45-55°C (beállítástól függően)</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text" placeholder="°C"></td>
+                </tr>
+                <tr>
+                    <td>Víznyomás<br><span class="expected-value">1,0-2,0 bar (hideg rendszernél)</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text" placeholder="bar"></td>
+                </tr>
+                <tr>
+                    <td>Tágulási tartály előfeszítési nyomás (Futókör / Hmv)<br><span class="expected-value">Futókör: 0,8-1,0 bar / Hmv: 2,5-3,0 bar</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text" placeholder="bar / bar"></td>
+                </tr>
+                <tr>
+                    <td>Érzékelők megjelenített paraméterei<br><span class="expected-value">Reális értékek, nincs hibajelzés</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>Légtelenítés állapota (Futókör / Hmv)<br><span class="expected-value">Nincs levegő a rendszerben</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>Automata légtelenítő szelep működése<br><span class="expected-value">Működőképes, nincs szivárgás</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>Kiegészítő fűtés próbaüzem (ha van)<br><span class="expected-value">Bekapcsol, üzemképes</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="numbered-section">4. Kültéri egység</div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 35%;">Ellenőrzési pont<br><span class="expected-value">(Elvárható értékek)</span></th>
+                    <th style="width: 20%;">Megfelelt<br>Igen / Nem</th>
+                    <th style="width: 45%;">Mért értékek / Megjegyzés</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Ventilátor(ok) akadálytalan működése<br><span class="expected-value">Zajmentes, akadálytalan forgás</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>Lamellák tisztasága<br><span class="expected-value">Tiszta, por- és szennyeződésmentes</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="numbered-section">5. Kommunikáció és vezérlés</div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 35%;">Ellenőrzési pont<br><span class="expected-value">(Elvárható értékek)</span></th>
+                    <th style="width: 20%;">Megfelelt<br>Igen / Nem</th>
+                    <th style="width: 45%;">Mért értékek / Megjegyzés</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Beltéri–kültéri kommunikáció<br><span class="expected-value">Stabil kapcsolat, nincs hibakód</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="numbered-section">6. Villamos ellenőrzések</div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 35%;">Ellenőrzési pont<br><span class="expected-value">(Elvárható értékek)</span></th>
+                    <th style="width: 20%;">Megfelelt<br>Igen / Nem</th>
+                    <th style="width: 45%;">Mért értékek / Megjegyzés</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Tápfeszültség<br><span class="expected-value">230V ±10% (207-253V)</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text" placeholder="V"></td>
+                </tr>
+                <tr>
+                    <td>Földelés folytonosság<br><span class="expected-value">< 1 Ω ellenállás</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>FI-relé működés<br><span class="expected-value">Test gombra kiold</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>Kötés lazulás<br><span class="expected-value">Minden csatlakozás feszes</span></td>
+                    <td>
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, true)"> Igen
+                        <input type="checkbox" onchange="toggleColor(this, this.parentElement, false)"> Nem
+                    </td>
+                    <td><input type="text"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="numbered-section">9. Szerviz javaslat / további teendők</div>
+        <textarea rows="4" placeholder="Megjegyzések..."></textarea>
+
+        <div class="date-section">
+            <table class="info-table">
+                <tr>
+                    <td class="label">Kelt:</td>
+                    <td><input type="date"></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
